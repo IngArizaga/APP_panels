@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cotizador Fotovoltaico</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #075ced;
+            color: white;
+            padding: 18px 25px;
+            font-size: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1.6px solid #d1d1d1;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 4px rgba(13,110,253,0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-top: 30px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0b52d6;
+        }
+
+        .resultado {
+            margin-top: 30px;
+            padding: 18px;
+            background: #f0f4ff;
+            border-left: 6px solid #0d6efd;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #062d74;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <span>📘</span> App Cotizador Fotovoltaico
+    </div>
+
+    <div class="container">
+        <h1>Cotizador Fotovoltaico</h1>
+
+        <label>Cantidad de paneles</label>
+        <input id="paneles" type="number" value="1" />
+
+        <label>Cantidad de estructuras</label>
+        <input id="estructuras" type="number" value="1" />
+
+        <label>Cantidad de inversores</label>
+        <input id="inversores" type="number" value="1" />
+
+        <label>Cantidad de baterías (si aplica)</label>
+        <input id="baterias" type="number" value="0" />
+
+        <button onclick="calcular()">Calcular costo aproximado</button>
+
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+
+    <script>
+        function calcular() {
+            const paneles = Number(document.getElementById('paneles').value);
+            const estructuras = Number(document.getElementById('estructuras').value);
+            const inversores = Number(document.getElementById('inversores').value);
+            const baterias = Number(document.getElementById('baterias').value);
+
+            const precioPanel = 250;
+            const precioEstructura = 120;
+            const precioInversor = 800;
+            const precioBateria = 500;
+
+            const total = paneles * precioPanel + estructuras * precioEstructura + inversores * precioInversor + baterias * precioBateria;
+
+            const resultado = document.getElementById('resultado');
+            resultado.style.display = 'block';
+            resultado.innerHTML = `Costo total aproximado: $${total.toFixed(2)} USD`;
+        }
+    </script>
+
+</body>
+</html>
